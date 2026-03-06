@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOMBRA DIGITAL | ETPM</title>
+<meta name="description" content="Experiencia imersiva de ciberseguranca. 22-23 Abril 2026. ETPM Mafra. Entrada livre.">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cyan:#00f0ff; --cyan-d:#008fa3; --red:#ff003c; --green:#3d8161;
+    --amber:#ffb800; --purple:#a855f7;
+    --bg:#030810; --bg2:#060d1a; --bg3:#0a1628;
+    --g1:#1a2744; --g2:#2a3a5c; --g3:#8899bb; --white:#e8f0ff;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--white); font-family:'Rajdhani',sans-serif; overflow-x:hidden; }
+
+  /* === GLOBAL BG === */
+  body::before {
+    content:''; position:fixed; inset:0; z-index:-1;
+    background-image:
+      linear-gradient(rgba(0,240,255,0.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,240,255,0.015) 1px, transparent 1px);
+    background-size:50px 50px;
+  }
+
+  a { color:var(--cyan); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+
+  /* === HERO === */
+  .hero {
+    min-height:100vh; display:flex; flex-direction:column;
+    justify-content:center; align-items:center;
+    text-align:center; position:relative; padding:60px 24px;
+  }
+  .hero::after {
+    content:''; position:absolute; bottom:0; left:0; right:0; height:200px;
+    background:linear-gradient(to bottom, transparent, var(--bg));
+  }
+  .hero-glow {
+    position:absolute; inset:0;
+    background:radial-gradient(ellipse 60% 40% at 50% 40%, rgba(0,240,255,0.06) 0%, transparent 70%);
+  }
+
+  .hero-school {
+    font-family:'Rajdhani',sans-serif; font-weight:600;
+    font-size:clamp(10px,1.2vw,14px); letter-spacing:5px; text-transform:uppercase;
+    color:rgba(136,153,187,0.5); margin-bottom:30px;
+    position:relative; z-index:2;
+  }
+
+  .hero-pre {
+    font-family:'JetBrains Mono',monospace; font-size:clamp(9px,1vw,13px);
+    letter-spacing:6px; text-transform:uppercase;
+    color:var(--cyan); opacity:0.6; margin-bottom:16px;
+    position:relative; z-index:2;
+  }
+
+  .hero-title {
+    font-family:'Orbitron',sans-serif; font-weight:900;
+    font-size:clamp(48px,10vw,120px); line-height:0.92; letter-spacing:-2px;
+    position:relative; z-index:2;
+  }
+  .hero-title .l1 {
+    display:block;
+    background:linear-gradient(180deg,#fff 30%,var(--cyan) 100%);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  }
+  .hero-title .l2 {
+    display:block;
+    background:linear-gradient(180deg,var(--cyan) 0%,var(--cyan-d) 100%);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  }
+
+  .hero-tagline {
+    margin-top:30px; font-size:clamp(14px,1.8vw,22px); font-weight:400;
+    color:rgba(232,240,255,0.45); line-height:1.5; max-width:600px;
+    position:relative; z-index:2;
+  }
+  .hero-tagline em { font-style:normal; color:var(--red); font-weight:600; }
+
+  .hero-question {
+    margin-top:40px; padding:16px 32px;
+    border:1px solid rgba(255,0,60,0.25); border-radius:4px;
+    background:rgba(255,0,60,0.04);
+    font-family:'Rajdhani',sans-serif; font-weight:600;
+    font-size:clamp(14px,1.6vw,20px); color:var(--red);
+    letter-spacing:2px; text-transform:uppercase;
+    position:relative; z-index:2;
+  }
+
+  .hero-dates {
+    margin-top:50px; display:flex; gap:30px; align-items:center;
+    flex-wrap:wrap; justify-content:center;
+    position:relative; z-index:2;
+  }
+  .hd-item { text-align:center; }
+  .hd-day { font-family:'Orbitron',sans-serif; font-weight:800; font-size:clamp(28px,4vw,48px); color:#fff; line-height:1; }
+  .hd-month { font-family:'Orbitron',sans-serif; font-weight:500; font-size:clamp(10px,1.4vw,16px); color:var(--cyan); letter-spacing:4px; }
+  .hd-desc { font-family:'JetBrains Mono',monospace; font-size:clamp(7px,0.8vw,10px); color:var(--g3); letter-spacing:1.5px; margin-top:4px; text-transform:uppercase; }
+  .hd-sep { width:1px; height:50px; background:linear-gradient(to bottom,transparent,rgba(0,240,255,0.25),transparent); }
+  .hd-loc { font-family:'Orbitron',sans-serif; font-weight:700; font-size:clamp(12px,1.5vw,18px); color:#fff; letter-spacing:2px; }
+  .hd-time { font-family:'JetBrains Mono',monospace; font-size:clamp(8px,0.9vw,11px); color:var(--g3); margin-top:3px; }
+
+  .hero-entry {
+    margin-top:35px;
+    font-family:'Orbitron',sans-serif; font-weight:700;
+    font-size:clamp(14px,1.8vw,20px); color:var(--green);
+    letter-spacing:5px;
+    position:relative; z-index:2;
+  }
+
+  .hero-scroll {
+    position:absolute; bottom:40px; left:50%; transform:translateX(-50%);
+    z-index:3;
+    font-family:'JetBrains Mono',monospace; font-size:10px;
+    color:rgba(0,240,255,0.3); letter-spacing:3px; text-transform:uppercase;
+    animation:bob 2s ease-in-out infinite;
+  }
+  @keyframes bob { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+
+  /* === SECTIONS === */
+  section {
+    max-width:900px; margin:0 auto; padding:80px 24px;
+  }
+
+  .section-label {
+    font-family:'JetBrains Mono',monospace; font-size:clamp(8px,0.9vw,11px);
+    letter-spacing:4px; text-transform:uppercase; color:var(--cyan); opacity:0.5;
+    margin-bottom:8px;
+  }
+
+  .section-title {
+    font-family:'Orbitron',sans-serif; font-weight:700;
+    font-size:clamp(22px,3vw,36px); letter-spacing:1px;
+    margin-bottom:24px;
+  }
+
+  .section-text {
+    font-size:clamp(14px,1.4vw,18px); color:var(--g3);
+    line-height:1.6; max-width:700px;
+  }
+
+  /* === REVEALS (weekly cards) === */
+  .reveals { padding:60px 24px; max-width:1000px; margin:0 auto; }
+
+  .reveals-header {
+    text-align:center; margin-bottom:40px;
+  }
+
+  .reveal-grid {
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr));
+    gap:16px;
+  }
+
+  .reveal-card {
+    background:linear-gradient(135deg, rgba(6,13,26,0.95), rgba(15,31,56,0.5));
+    border:1px solid rgba(0,240,255,0.08); border-radius:6px;
+    padding:24px; position:relative; overflow:hidden;
+    transition:border-color 0.3s, transform 0.3s;
+  }
+  .reveal-card:hover { border-color:rgba(0,240,255,0.2); transform:translateY(-2px); }
+  .reveal-card::before {
+    content:''; position:absolute; top:0; left:0; width:100%; height:3px;
+    background:var(--cyan); opacity:0.3;
+  }
+
+  /* Locked cards */
+  .reveal-card.locked {
+    border-color:rgba(136,153,187,0.06);
+    background:rgba(3,8,16,0.8);
+  }
+  .reveal-card.locked:hover { border-color:rgba(136,153,187,0.1); transform:none; }
+  .reveal-card.locked::before { background:var(--g2); opacity:0.15; }
+  .reveal-card.locked .rc-content { filter:blur(3px); opacity:0.15; pointer-events:none; }
+
+  .rc-week {
+    font-family:'JetBrains Mono',monospace; font-size:9px;
+    letter-spacing:3px; text-transform:uppercase; color:var(--cyan); opacity:0.5;
+    margin-bottom:8px;
+  }
+  .reveal-card.locked .rc-week { color:var(--g2); }
+
+  .rc-title {
+    font-family:'Orbitron',sans-serif; font-weight:700;
+    font-size:clamp(12px,1.2vw,15px); letter-spacing:1px;
+    color:var(--white); margin-bottom:8px;
+  }
+
+  .rc-desc {
+    font-size:clamp(12px,1.1vw,14px); color:var(--g3); line-height:1.5;
+  }
+
+  .lock-overlay {
+    position:absolute; inset:0; display:flex;
+    flex-direction:column; align-items:center; justify-content:center;
+    z-index:5;
+  }
+  .lock-icon { font-size:28px; margin-bottom:6px; opacity:0.2; }
+  .lock-text {
+    font-family:'JetBrains Mono',monospace; font-size:8px;
+    letter-spacing:2px; text-transform:uppercase; color:var(--g3); opacity:0.3;
+  }
+
+  /* === DEV SECTION === */
+  .dev-section {
+    max-width:900px; margin:0 auto; padding:60px 24px;
+    text-align:center;
+  }
+  .dev-box {
+    padding:30px 40px;
+    border:1px solid rgba(0,240,255,0.12);
+    border-radius:8px;
+    background:linear-gradient(135deg, rgba(0,240,255,0.03), rgba(168,85,247,0.02));
+    position:relative;
+  }
+  .dev-pre {
+    font-family:'JetBrains Mono',monospace; font-size:clamp(7px,0.8vw,10px);
+    letter-spacing:4px; text-transform:uppercase; color:var(--g2); margin-bottom:6px;
+  }
+  .dev-name {
+    font-family:'Orbitron',sans-serif; font-weight:800;
+    font-size:clamp(20px,3vw,32px); color:var(--cyan); letter-spacing:3px;
+    text-shadow:0 0 20px rgba(0,240,255,0.15);
+  }
+  .dev-courses {
+    font-family:'JetBrains Mono',monospace; font-size:clamp(9px,1vw,12px);
+    color:var(--g3); letter-spacing:2px; margin-top:6px;
+  }
+  .dev-desc {
+    margin-top:14px; font-size:clamp(12px,1.2vw,16px);
+    color:rgba(232,240,255,0.4); font-weight:300; line-height:1.5;
+  }
+
+  /* === FOOTER === */
+  footer {
+    border-top:1px solid rgba(0,240,255,0.06);
+    padding:30px 24px;
+    text-align:center;
+  }
+  .footer-links {
+    display:flex; justify-content:center; gap:24px; flex-wrap:wrap;
+    font-family:'JetBrains Mono',monospace; font-size:clamp(9px,0.9vw,11px);
+    color:var(--g2); letter-spacing:1px;
+  }
+  .footer-copy {
+    margin-top:12px;
+    font-family:'JetBrains Mono',monospace; font-size:9px;
+    color:rgba(136,153,187,0.2); letter-spacing:1px;
+  }
+
+  /* === SCAN LINE === */
+  .scanline {
+    position:fixed; top:0; left:0; right:0; height:2px;
+    background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+    opacity:0.15; z-index:999; pointer-events:none;
+    animation:scanmove 8s linear infinite;
+  }
+  @keyframes scanmove { 0%{top:-2px} 100%{top:100vh} }
+
+  @media (max-width:600px) {
+    .hd-sep { display:none; }
+    .hero-dates { flex-direction:column; gap:16px; }
+    .reveal-grid { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="scanline"></div>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-school">ETPM &mdash; Escola Tecnica e Profissional de Mafra</div>
+  <div class="hero-pre">&#9611; experiencia imersiva de ciberseguranca</div>
+  <h1 class="hero-title">
+    <span class="l1">SOMBRA</span>
+    <span class="l2">DIGITAL</span>
+  </h1>
+  <p class="hero-tagline">
+    Cada clique deixa um rasto. Cada rede publica e uma armadilha.<br>
+    Cada foto revela <em>mais do que imaginas</em>.
+  </p>
+  <div class="hero-question">Sabes o que a internet sabe sobre ti?</div>
+  <div class="hero-dates">
+    <div class="hd-item">
+      <div class="hd-day">22</div>
+      <div class="hd-month">Abril</div>
+      <div class="hd-desc">Escolas &amp; Convidados</div>
+    </div>
+    <div class="hd-sep"></div>
+    <div class="hd-item">
+      <div class="hd-day">23</div>
+      <div class="hd-month">Abril</div>
+      <div class="hd-desc">Aberto ao Publico</div>
+    </div>
+    <div class="hd-sep"></div>
+    <div class="hd-item">
+      <div class="hd-loc">ETPM &mdash; MAFRA</div>
+      <div class="hd-time">09:00 &mdash; 18:00</div>
+    </div>
+  </div>
+  <div class="hero-entry">ENTRADA LIVRE</div>
+  <div class="hero-scroll">&#9660; descobre mais</div>
+</header>
+
+<!-- ===== INTRO ===== -->
+<section>
+  <div class="section-label">// sobre o evento</div>
+  <h2 class="section-title">Nao e uma palestra. E uma experiencia.</h2>
+  <p class="section-text">
+    Durante dois dias, vais entrar num mundo onde os teus dados sao expostos, as tuas passwords sao testadas, a tua face e trocada por IA, e a rede "gratis" e uma armadilha. Tudo para aprenderes a proteger-te.
+    <br><br>
+    Nas proximas semanas, vamos revelar o que te espera. Segue-nos para nao perderes nada.
+  </p>
+</section>
+
+<!-- ===== WEEKLY REVEALS ===== -->
+<div class="reveals">
+  <div class="reveals-header">
+    <div class="section-label">// revelacoes semanais</div>
+    <h2 class="section-title">O que vamos desvendar</h2>
+  </div>
+
+  <div class="reveal-grid">
+
+    <!-- WEEK 1 — UNLOCKED (launch) -->
+    <div class="reveal-card">
+      <div class="rc-week">Semana 01</div>
+      <div class="rc-content">
+        <div class="rc-title">&#9888;&#65039; LANCAMENTO</div>
+        <div class="rc-desc">O evento esta anunciado. 22 e 23 de Abril. ETPM, Mafra. Entrada livre. Algo esta a chegar que vai mudar a forma como vês a internet.</div>
+      </div>
+    </div>
+
+    <!-- WEEK 2 — LOCKED -->
+    <div class="reveal-card locked">
+      <div class="rc-week">Semana 02</div>
+      <div class="rc-content">
+        <div class="rc-title">CYBERCAFE</div>
+        <div class="rc-desc">WiFi gratis? O preco e a tua privacidade. Vamos mostrar o que acontece quando te ligas a uma rede publica.</div>
+      </div>
+      <div class="lock-overlay">
+        <div class="lock-icon">&#128274;</div>
+        <div class="lock-text">Em breve</div>
+      </div>
+    </div>
+
+    <!-- WEEK 3 — LOCKED -->
+    <div class="reveal-card locked">
+      <div class="rc-week">Semana 03</div>
+      <div class="rc-content">
+        <div class="rc-title">IMERSAO IA</div>
+        <div class="rc-desc">A proxima vez que vires a tua cara... pode nao ser tua.</div>
+      </div>
+      <div class="lock-overlay">
+        <div class="lock-icon">&#128274;</div>
+        <div class="lock-text">Em breve</div>
+      </div>
+    </div>
+
+    <!-- WEEK 4 — LOCKED -->
+    <div class="reveal-card locked">
+      <div class="rc-week">Semana 04</div>
+      <div class="rc-content">
+        <div class="rc-title">PALESTRAS</div>
+        <div class="rc-desc">Especialistas. Temas que ninguem te ensinou.</div>
+      </div>
+      <div class="lock-overlay">
+        <div class="lock-icon">&#128274;</div>
+        <div class="lock-text">Em breve</div>
+      </div>
+    </div>
+
+    <!-- WEEK 5 — LOCKED -->
+    <div class="reveal-card locked">
+      <div class="rc-week">Semana 05</div>
+      <div class="rc-content">
+        <div class="rc-title">CONVERSAS DE CAFE</div>
+        <div class="rc-desc">Um cafe. Varias perspetivas. Zero filtros.</div>
+      </div>
+      <div class="lock-overlay">
+        <div class="lock-icon">&#128274;</div>
+        <div class="lock-text">Em breve</div>
+      </div>
+    </div>
+
+    <!-- WEEK 6 — LOCKED -->
+    <div class="reveal-card locked">
+      <div class="rc-week">Semana 06</div>
+      <div class="rc-content">
+        <div class="rc-title">ZONAS + LABS</div>
+        <div class="rc-desc">8 zonas. 3 laboratorios. 1 verdade que nao queres ouvir.</div>
+      </div>
+      <div class="lock-overlay">
+        <div class="lock-icon">&#128274;</div>
+        <div class="lock-text">Em breve</div>
+      </div>
+    </div>
+
+    <!-- WEEK 7 — LOCKED -->
+    <div class="reveal-card locked">
+      <div class="rc-week">Semana 07</div>
+      <div class="rc-content">
+        <div class="rc-title">BEHIND THE SCENES</div>
+        <div class="rc-desc">40 alunos. Meses de preparacao. 0 margem para erro.</div>
+      </div>
+      <div class="lock-overlay">
+        <div class="lock-icon">&#128274;</div>
+        <div class="lock-text">Em breve</div>
+      </div>
+    </div>
+
+    <!-- WEEK 8 — LOCKED -->
+    <div class="reveal-card locked">
+      <div class="rc-week">Semana 08</div>
+      <div class="rc-content">
+        <div class="rc-title">COUNTDOWN FINAL</div>
+        <div class="rc-desc">A tua sombra digital esta a crescer.</div>
+      </div>
+      <div class="lock-overlay">
+        <div class="lock-icon">&#128274;</div>
+        <div class="lock-text">Em breve</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== DEVELOPED BY ===== -->
+<div class="dev-section">
+  <div class="dev-box">
+    <div class="dev-pre">conceived, designed &amp; developed by</div>
+    <div class="dev-name">ALUNOS ETPM</div>
+    <div class="dev-courses">TGEI &bull; TIS</div>
+    <div class="dev-desc">
+      Um evento integralmente concebido, programado e operado por alunos<br>
+      da Escola Tecnica e Profissional de Mafra.
+    </div>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-links">
+    <span>&#128231; contacto@etpm.pt</span>
+    <span>&#128247; @sombra.digital</span>
+    <span>&#127760; etpm.pt</span>
+  </div>
+  <div class="footer-copy">SOMBRA DIGITAL &copy; 2026 &bull; ETPM &bull; Mafra</div>
+</footer>
+
+</body>
+</html>
